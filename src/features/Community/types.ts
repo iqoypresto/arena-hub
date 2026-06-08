@@ -1,5 +1,12 @@
+export type PostType =
+  | "experience"
+  | "teammates"
+  | "review";
+
 export interface Post {
   id: number;
+
+  type: PostType;
 
   author: {
     name: string;
@@ -17,4 +24,12 @@ export interface Post {
   comments: number;
 
   createdAt: string;
+
+  location?: string;
+
+  playersNeeded?: number;
+
+  venueName?: string;
+
+  rating?: number;
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import ServiceCard from "../../../components/cards/ServiceCard";
 
-import { playerServices, ownerServices } from "../../../data/services";
+import { playerServices, ownerServices } from "../../../features/Services/data/services";
 import { SectionHeader } from "../../../components/ui";
 import PageTransition from "../../../components/layout/PageTransition";
 import FadeIn from "../../../components/animations/FadeIn";

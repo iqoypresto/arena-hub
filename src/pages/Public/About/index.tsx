@@ -2,8 +2,8 @@ import FadeIn from "../../../components/animations/FadeIn";
 import ValueCard from "../../../components/cards/ValueCard";
 import PageTransition from "../../../components/layout/PageTransition";
 import { SectionHeader } from "../../../components/ui";
-import { timeline } from "../../../data/timeline";
-import { values } from "../../../data/values";
+import { timeline } from "../../../features/About/data/timeline";
+import { values } from "../../../features/About/data/values";
 
 export default function About() {
   return (

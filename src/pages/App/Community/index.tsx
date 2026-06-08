@@ -4,8 +4,6 @@ import PageTransition from "../../../components/layout/PageTransition";
 
 import { EmptyState, Button } from "../../../components/ui";
 
-import { usePosts } from "../../../features/Community/hooks/UsePost";
-
 import CategoryPills from "../../../features/Community/components/CategoryPills";
 
 import CreatePostPrompt from "../../../features/Community/components/CreatePostPrompt";
@@ -16,11 +14,12 @@ import TrendingCard from "../../../features/Community/components/TrendingCard";
 
 import TopPlayersCard from "../../../features/Community/components/TopPlayersCard";
 import { Link } from "react-router";
+import { useCommunity } from "@/features/Community/hooks/useCommunity";
 
 export default function PrivateCommunity() {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const { posts } = usePosts();
+  const { posts } = useCommunity();
 
   const filteredPosts = useMemo(() => {
     if (selectedCategory === "All") {
@@ -33,7 +32,6 @@ export default function PrivateCommunity() {
   return (
     <PageTransition>
       <div className="space-y-10">
-
         {/* Categories */}
         <CategoryPills
           selected={selectedCategory}
@@ -57,7 +55,7 @@ export default function PrivateCommunity() {
                   title="No Posts Found"
                   description="No posts available in this category."
                   action={
-                    <Link to='/app/community/create-post'>
+                    <Link to="/app/community/create-post">
                       <Button>Create Post</Button>
                     </Link>
                   }

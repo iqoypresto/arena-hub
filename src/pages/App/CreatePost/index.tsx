@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui";
 import PageTransition from "@/components/layout/PageTransition";
 import FadeIn from "@/components/animations/FadeIn";
@@ -8,16 +8,127 @@ import ExperienceForm from "@/features/CreatePost/components/ExperienceForm";
 import FindTeammatesForm from "@/features/CreatePost/components/FindTeammatesForm";
 import VenueReviewForm from "@/features/CreatePost/components/VenueReviewForm";
 import { FaBasketballBall, FaUsers, FaStar } from "react-icons/fa";
+import { useNavigate } from "react-router";
+import { experienceSchema } from "@/lib/validations/community/experience.schema";
+
+import { teammatesSchema } from "@/lib/validations/community/teammates.schema";
+
+import { venueReviewSchema } from "@/lib/validations/community/venueReview.schema";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useCommunity } from "@/features/Community/hooks/useCommunity";
 
 type PostType = "experience" | "teammates" | "review";
+type CreatePostFormData = {
+  category?: string;
+  caption?: string;
+
+  sport?: string;
+  location?: string;
+  playersNeeded?: number;
+  description?: string;
+
+  venueId?: string;
+  rating?: number;
+  review?: string;
+};
 
 export default function CreatePost() {
   const [postType, setPostType] = useState<PostType>("experience");
+  const { addPost } = useCommunity();
+  const navigate = useNavigate();
   const formTitle = {
     experience: "Share Your Experience",
     teammates: "Find Teammates",
     review: "Venue Review",
   };
+  const schemaMap = {
+    experience: experienceSchema,
+    teammates: teammatesSchema,
+    review: venueReviewSchema,
+  };
+  const activeSchema = schemaMap[postType];
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<CreatePostFormData>({
+    resolver: zodResolver(activeSchema as any),
+
+    defaultValues: {
+      category: "",
+      caption: "",
+
+      sport: "",
+      location: "",
+      playersNeeded: undefined,
+      description: "",
+
+      venueId: "",
+      rating: undefined,
+      review: "",
+    },
+  });
+  const onSubmit = async (data: CreatePostFormData) => {
+    const newPost = {
+  id: Date.now(),
+
+  type: postType,
+
+  author: {
+    name: "Muhammad Rifqi",
+    avatar: "https://i.pravatar.cc/150?img=10",
+  },
+
+  category:
+    data.category ??
+    data.sport ??
+    "Community",
+
+  caption:
+    data.caption ??
+    data.description ??
+    data.review ??
+    "",
+
+  location: data.location,
+
+  playersNeeded: data.playersNeeded,
+
+  venueName: data.venueId,
+
+  rating: data.rating,
+
+  image:
+    "https://images.unsplash.com/photo-1546519638-68e109498ffc",
+
+  likes: 0,
+
+  comments: 0,
+
+  createdAt: "Just now",
+};
+
+    addPost(newPost);
+
+    navigate("/app/community");
+  };
+  useEffect(() => {
+    reset({
+      category: "",
+      caption: "",
+
+      sport: "",
+      location: "",
+      playersNeeded: undefined,
+      description: "",
+
+      venueId: "",
+      rating: undefined,
+      review: "",
+    });
+  }, [postType, reset]);
   return (
     <PageTransition>
       <section className="bg-slate-50">
@@ -115,17 +226,31 @@ export default function CreatePost() {
             {/* ==================================
               FORM CARD
           ================================== */}
-            <form className="space-y-8">
-              {postType === "experience" && <ExperienceForm />}
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+              {postType === "experience" && (
+                <ExperienceForm
+                  register={register as any}
+                  errors={errors as any}
+                />
+              )}
 
-              {postType === "teammates" && <FindTeammatesForm />}
+              {postType === "teammates" && (
+                <FindTeammatesForm
+                  register={register as any}
+                  errors={errors as any}
+                />
+              )}
 
-              {postType === "review" && <VenueReviewForm />}
-
+              {postType === "review" && (
+                <VenueReviewForm
+                  register={register as any}
+                  errors={errors as any}
+                />
+              )}
               <div className="flex items-center justify-between pt-6">
                 <p className="text-sm text-slate-500">Draft saved locally</p>
 
-                <Button size="lg" className="min-w-45">
+                <Button type="submit" size="lg" className="min-w-45">
                   Publish Post
                 </Button>
               </div>

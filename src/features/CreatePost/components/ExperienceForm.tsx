@@ -1,57 +1,48 @@
-import {
-  FormField,
-  Select,
-  Textarea,
-  FileUpload,
-} from "@/components/ui";
+import { FormField, Select, Textarea, FileUpload } from "@/components/ui";
 
-export default function ExperienceForm() {
+import type { FieldErrors, UseFormRegister } from "react-hook-form";
+
+import type { ExperienceFormData } from "@/lib/validations/community/experience.schema";
+
+interface Props {
+  register: UseFormRegister<ExperienceFormData>;
+
+  errors: FieldErrors<ExperienceFormData>;
+}
+
+export default function ExperienceForm({ register, errors }: Props) {
   return (
     <>
-      <FormField
-        label="Cover Image"
-        required
-      >
+      <FormField label="Cover Image" required>
         <FileUpload />
       </FormField>
 
-      <FormField
-        label="Sport Category"
-        required
-      >
-        <Select>
-          <option value="">
-            Select category
-          </option>
+      <FormField label="Sport Category" required>
+        <Select {...register("category")}>
+          <option value="">Select category</option>
 
-          <option value="Basketball">
-            Basketball
-          </option>
+          <option value="Basketball">Basketball</option>
 
-          <option value="Futsal">
-            Futsal
-          </option>
+          <option value="Futsal">Futsal</option>
 
-          <option value="Padel">
-            Padel
-          </option>
+          <option value="Padel">Padel</option>
 
-          <option value="Badminton">
-            Badminton
-          </option>
+          <option value="Badminton">Badminton</option>
         </Select>
+        {errors.category && (
+          <p className="mt-2 text-sm text-red-500">{errors.category.message}</p>
+        )}
       </FormField>
 
-      <FormField
-        label="Caption"
-        required
-      >
+      <FormField label="Caption" required>
         <Textarea
           rows={6}
-          placeholder="
-            Tell everyone about your experience...
-          "
+          placeholder="Tell everyone about your experience..."
+          {...register("caption")}
         />
+        {errors.caption && (
+          <p className="mt-2 text-sm text-red-500">{errors.caption.message}</p>
+        )}
       </FormField>
     </>
   );

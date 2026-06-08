@@ -6,13 +6,16 @@ import "./index.css";
 
 import { AuthProvider } from "./context/AuthContext";
 import { BookingProvider } from "./context/BookingContext";
+import CommunityProvider from "./features/Community/context/CommunityProvider";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <AuthProvider>
-      <BookingProvider>
-        <App />
-      </BookingProvider>
+      <CommunityProvider>
+        <BookingProvider>
+          <App />
+        </BookingProvider>
+      </CommunityProvider>
     </AuthProvider>
   </React.StrictMode>,
 );

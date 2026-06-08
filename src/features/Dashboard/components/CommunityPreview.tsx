@@ -1,8 +1,9 @@
+import { useCommunity } from "@/features/Community/hooks/useCommunity";
 import { Link } from "react-router";
-import { usePosts } from "../../Community/hooks/UsePost";
+
 
 export default function CommunityPreview() {
-  const { posts } = usePosts();
+  const { posts } = useCommunity();
   const recentPosts = posts.slice(0, 3);
 
   return (

@@ -12,12 +12,13 @@ import PostCard from "../../../features/Community/components/PostCard";
 import { categories } from "../../../features/Community/data/posts";
 import PageTransition from "../../../components/layout/PageTransition";
 import FadeIn from "../../../components/animations/FadeIn";
-import { usePosts } from "../../../features/Community/hooks/UsePost";
+
 import JoinCommunityBanner from "../../../features/Community/components/JoinCommunityBanner";
+import { useCommunity } from "@/features/Community/hooks/useCommunity";
 
 export default function Community() {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const { posts } = usePosts();
+  const { posts } = useCommunity();
   const filteredPosts = useMemo(() => {
     if (selectedCategory === "All") {
       return posts;

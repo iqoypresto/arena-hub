@@ -1,75 +1,61 @@
-import {
-  FormField,
-  Select,
-  Textarea,
-  FileUpload,
-} from "@/components/ui";
+import { FormField, Select, Textarea, FileUpload } from "@/components/ui";
+import type { FieldErrors, UseFormRegister } from "react-hook-form";
 
-export default function VenueReviewForm() {
+import type { VenueReviewFormData } from "@/lib/validations/community/venueReview.schema";
+
+interface Props {
+  register: UseFormRegister<VenueReviewFormData>;
+
+  errors: FieldErrors<VenueReviewFormData>;
+}
+
+export default function VenueReviewForm({ register, errors }: Props) {
   return (
     <>
-      <FormField
-        label="Venue"
-        required
-      >
-        <Select>
-          <option>
-            Select venue
-          </option>
+      <FormField label="Venue" required>
+        <Select {...register("venueId")}>
+          <option value="">Select venue</option>
 
-          <option>
-            Arena Basket
-          </option>
+          <option value="arena-bakset">Arena Basket</option>
 
-          <option>
-            Padel House
-          </option>
+          <option value="padel-house">Padel House</option>
         </Select>
+        {errors.venueId && (
+          <p className="mt-2 text-sm text-red-500">{errors.venueId.message}</p>
+        )}
       </FormField>
 
-      <FormField
-        label="Rating"
-        required
-      >
-        <Select>
-          <option>
-            1 Star
-          </option>
+      <FormField label="Rating" required>
+        <Select {...register("rating")}>
+          <option value="">Select Rating</option>
+          <option value="1">1 Star</option>
 
-          <option>
-            2 Stars
-          </option>
+          <option value="2">2 Stars</option>
 
-          <option>
-            3 Stars
-          </option>
+          <option value="3">3 Stars</option>
 
-          <option>
-            4 Stars
-          </option>
+          <option value="4">4 Stars</option>
 
-          <option>
-            5 Stars
-          </option>
+          <option value="5">5 Stars</option>
         </Select>
+        {errors.rating && (
+          <p className="mt-2 text-sm text-red-500">{errors.rating.message}</p>
+        )}
       </FormField>
 
-      <FormField
-        label="Review Image"
-      >
+      <FormField label="Review Image">
         <FileUpload />
       </FormField>
 
-      <FormField
-        label="Review"
-        required
-      >
+      <FormField label="Review" required>
         <Textarea
           rows={6}
-          placeholder="
-            Share your experience...
-          "
+          placeholder="Share your experience..."
+          {...register("review")}
         />
+        {errors.review && (
+          <p className="mt-2 text-sm text-red-500">{errors.review.message}</p>
+        )}
       </FormField>
     </>
   );
