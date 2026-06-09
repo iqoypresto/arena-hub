@@ -8,13 +8,18 @@ interface Props {
   register: UseFormRegister<ExperienceFormData>;
 
   errors: FieldErrors<ExperienceFormData>;
-}
 
-export default function ExperienceForm({ register, errors }: Props) {
+  onImageChange?: (file: File | null) => void;
+}
+export default function ExperienceForm({
+  register,
+  errors,
+  onImageChange,
+}: Props) {
   return (
     <>
       <FormField label="Cover Image" required>
-        <FileUpload />
+        <FileUpload onChange={onImageChange} />
       </FormField>
 
       <FormField label="Sport Category" required>

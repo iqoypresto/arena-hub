@@ -5,7 +5,7 @@ export const teammatesSchema = z.object({
 
   location: z.string().min(3, "Location is required"),
 
-  playersNeeded: z.coerce
+  playersNeeded: z
     .number()
     .min(1, "Minimum 1 player")
     .max(50, "Too many players"),

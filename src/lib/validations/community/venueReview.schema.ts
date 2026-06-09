@@ -5,7 +5,7 @@ export const venueReviewSchema = z.object({
     .string()
     .min(1, "Please select a venue"),
 
-  rating: z.coerce
+  rating: z
     .number()
     .min(1, "Rating is required")
     .max(5, "Maximum rating is 5"),

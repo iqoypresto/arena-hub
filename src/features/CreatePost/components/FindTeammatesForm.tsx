@@ -35,7 +35,7 @@ export default function FindTeammatesForm({ register, errors }: Props) {
       </FormField>
 
       <FormField label="Players Needed" required>
-        <Input type="number" placeholder="2" {...register("playersNeeded")} />
+        <Input type="number" placeholder="2" {...register("playersNeeded", {valueAsNumber: true})} />
         {errors.playersNeeded && (
           <p className="mt-2 text-sm text-red-500">
             {errors.playersNeeded.message}

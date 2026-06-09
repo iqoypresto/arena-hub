@@ -7,9 +7,12 @@ interface Props {
   register: UseFormRegister<VenueReviewFormData>;
 
   errors: FieldErrors<VenueReviewFormData>;
+  onImageChange?: (
+  file: File | null
+) => void;
 }
 
-export default function VenueReviewForm({ register, errors }: Props) {
+export default function VenueReviewForm({ register, errors, onImageChange }: Props) {
   return (
     <>
       <FormField label="Venue" required>
@@ -26,7 +29,7 @@ export default function VenueReviewForm({ register, errors }: Props) {
       </FormField>
 
       <FormField label="Rating" required>
-        <Select {...register("rating")}>
+        <Select {...register("rating", {valueAsNumber: true})}>
           <option value="">Select Rating</option>
           <option value="1">1 Star</option>
 
@@ -44,7 +47,7 @@ export default function VenueReviewForm({ register, errors }: Props) {
       </FormField>
 
       <FormField label="Review Image">
-        <FileUpload />
+        <FileUpload onChange={onImageChange} />
       </FormField>
 
       <FormField label="Review" required>
